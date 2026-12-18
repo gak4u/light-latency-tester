@@ -1,0 +1,57 @@
+
+# CALIBRATION: 50 trials, trigger=digital (DO), LED held against the sensor
+# index,raw_us,status
+1,54,ok
+2,58,ok
+3,55,ok
+4,53,ok
+5,55,ok
+6,59,ok
+7,62,ok
+8,63,ok
+9,61,ok
+10,57,ok
+11,61,ok
+12,578,ok
+13,57,ok
+14,59,ok
+15,48,ok
+16,54,ok
+17,46,ok
+18,53,ok
+19,49,ok
+20,52,ok
+21,50,ok
+22,52,ok
+23,58,ok
+24,49,ok
+25,52,ok
+26,58,ok
+27,53,ok
+28,49,ok
+29,58,ok
+30,51,ok
+31,56,ok
+32,57,ok
+33,45,ok
+34,54,ok
+35,52,ok
+36,47,ok
+37,46,ok
+38,58,ok
+39,55,ok
+40,58,ok
+41,55,ok
+42,54,ok
+43,55,ok
+44,53,ok
+45,56,ok
+46,53,ok
+47,59,ok
+48,47,ok
+49,52,ok
+50,47,ok
+# --- calibration summary (raw us) ---
+# trials=50 ok=50 misses=0 nosettle=0 early=0
+# min=45 p5=46 median=54 mean=64 p95=62 max=578 sd=74
+# CAL RESULT: STABLE. offset=54 us stored for trigger digital (DO) (spread p5-p95 15 us, sd 74 us)
