@@ -32,6 +32,7 @@ OUT = HERE / "latency-test-report.pdf"
 FIG_DIR = HERE / "figures"
 FIG_DIR.mkdir(exist_ok=True)
 
+SYSTEM = "Tinker Glass analog mod"  # system under test
 TEST_DATE = "18 December 2026"
 OFFSET_US = 51  # stored sensor offset used for this measurement
 
@@ -278,7 +279,7 @@ def footer(canvas, doc):
     canvas.saveState()
     canvas.setFont("Arial", 8)
     canvas.setFillColor(colors.HexColor(INK2))
-    canvas.drawString(18 * mm, 11 * mm, f"Glass-to-glass video latency test, {TEST_DATE}")
+    canvas.drawString(18 * mm, 11 * mm, f"{SYSTEM}: glass-to-glass video latency test, {TEST_DATE}")
     canvas.drawRightString(A4[0] - 18 * mm, 11 * mm, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -288,8 +289,8 @@ story = []
 # ---- Page 1: result and method --------------------------------------------
 story += [
     P("Glass-to-glass video latency test", h1),
-    P(f"Test date: {TEST_DATE}. {n_trials} flashes, {S['n']} detected, {S['misses']} missed.",
-      small),
+    P(f"<b>System under test: {SYSTEM}.</b> Test date: {TEST_DATE}. {n_trials} flashes, "
+      f"{S['n']} detected, {S['misses']} missed.", small),
     Spacer(1, 6),
     tiles([("Median latency", f"{S['median']:.2f} ms"),
            ("Mean latency", f"{S['mean']:.2f} ms"),
@@ -462,8 +463,8 @@ story += [
 
 doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
                         topMargin=17 * mm, bottomMargin=19 * mm,
-                        title="Glass-to-glass video latency test",
-                        subject=f"Latency measurement, {TEST_DATE}")
+                        title=f"{SYSTEM}: glass-to-glass video latency test",
+                        subject=f"Latency measurement of the {SYSTEM}, {TEST_DATE}")
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 print(f"wrote {OUT}")

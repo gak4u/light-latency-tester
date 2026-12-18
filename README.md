@@ -6,7 +6,8 @@ FPV camera and goggles, with a small microcontroller board and a light sensor mo
 The board flashes its LED in front of the camera. A light sensor taped to the display detects
 the flash when it appears on screen. The latency is the time between the two.
 
-A worked example with 100 trials is in [`report/latency-test-report.pdf`](report/latency-test-report.pdf).
+A worked example is in [`report/latency-test-report.pdf`](report/latency-test-report.pdf): a
+100-trial test of the Tinker Glass analog mod.
 
 ## Hardware
 
@@ -109,10 +110,10 @@ One CSV line per trial, then a summary and a text histogram:
 A trial status is `ok`, `miss` (no detection), `nosettle` (the sensor never returned to dark)
 or `early` (the sensor triggered before the flash).
 
-## Example result
+## Example result: Tinker Glass analog mod
 
-The run in [`report/data/`](report/data/) gave a median of 12.74 ms over 100 trials with no
-misses. The calibration offset was 51 µs and repeated to within about 15 µs.
+The report covers a test of the Tinker Glass analog mod. The run in
+[`report/data/`](report/data/) gave a median of 12.74 ms over 100 trials with no misses. The calibration offset was 51 µs and repeated to within about 15 µs.
 
 The report explains how the spread of the readings relates to the frame interval and how to
 convert the median into frames of latency.
@@ -149,7 +150,7 @@ The script loads Arial from the macOS system fonts folder. On another system, ch
 | `src/ldr_sensor.*` | The LDR module implementation |
 | `src/stats.*` | Summary statistics and the histogram |
 | `tools/serial_cmd.py` | Serial helper for scripted runs |
-| `report/` | Example data, the report generator and the PDF |
+| `report/` | Tinker Glass analog mod test: data, the report generator and the PDF |
 
 To use a different sensor, implement `LightSensor` and change the one line in `src/main.cpp`
 that selects it.
